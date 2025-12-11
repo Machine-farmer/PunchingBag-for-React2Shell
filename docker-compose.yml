@@ -1,0 +1,31 @@
+
+version: '3.8'
+
+services:
+  cve-ctf-app:
+    build: .
+    container_name: cve-2025-55182-ctf
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NODE_ENV=development
+      - FLAG_ENV=CTF{env_secrets_exposed_2025}
+      - ADMIN_SECRET=super_secret_admin_key_12345
+      - DATABASE_URL=postgresql://ctf_user:hidden_password@localhost:5432/ctf_db
+      - NEXT_PUBLIC_APP_NAME=PunchingBag
+    networks:
+      - ctf-network
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+
+networks:
+  ctf-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16

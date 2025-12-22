@@ -92,8 +92,8 @@ git --version
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Machine-farmer/punchingbag-cve-2025-55182.git
-cd punchingbag-cve-2025-55182
+git clone https://github.com/Machine-farmer/PunchingBag-for-React2Shell.git
+cd PunchingBag-for-React2Shell
 
 # 2. Build and run with Docker
 docker-compose up --build
